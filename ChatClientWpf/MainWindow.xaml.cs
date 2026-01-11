@@ -385,7 +385,8 @@ namespace ChatClientWpf
 
             foreach (var em in emojis)
             {
-                var item = new MenuItem { Header = em, FontSize = 18 };
+                var item = new MenuItem();
+                item.Header = new Emoji.Wpf.TextBlock { Text = em, FontSize = 18 };
                 item.Click += (_, __) => InsertEmoji(em);
                 menu.Items.Add(item);
             }
